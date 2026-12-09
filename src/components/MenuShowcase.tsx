@@ -23,14 +23,14 @@ export function MenuShowcase({ onSelectProduct }: MenuShowcaseProps) {
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F2DBE1] bg-[#FDF0F3] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#C95879]">
             <Sparkles className="h-3.5 w-3.5" />
-            Freshly Crafted Menu
+            Freshly Crafted Menu &amp; Prices
           </span>
           <h2 className="font-serif-display mt-4 text-3xl font-semibold tracking-tight text-[#231416] sm:text-5xl">
             Signature Creations
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-[#5C383B] sm:text-base">
-            Every chocolate truffle, fudge brownie, and celebration cake is handmade in small
-            batches. Pick your favourite below to send an instant enquiry.
+            Handcrafted in small batches with pure love—from creamy Chocolate Bowls to crispy Kunafa
+            treats and Fruit &amp; Nuts Bites. Pick your favourite to order via form or WhatsApp.
           </p>
         </div>
 
@@ -58,9 +58,10 @@ export function MenuShowcase({ onSelectProduct }: MenuShowcaseProps) {
         {/* Menu Grid */}
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
           {filteredItems.map((item) => {
+            const itemLabel = `${item.name} (${item.price})`;
             const whatsappHref = buildWhatsAppUrl(
               BRAND.phones[0].whatsapp,
-              `Hi Maira's Desserts & Chocolates! I'd like to enquire about "${item.name}" (${item.packInfo}). Please share pricing & availability.`
+              `Hi Maira's Desserts & Chocolates! I'd like to order "${item.name}" (${item.price} — ${item.packInfo}). Please confirm availability.`
             );
 
             return (
@@ -83,9 +84,14 @@ export function MenuShowcase({ onSelectProduct }: MenuShowcaseProps) {
 
                 <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-wider text-[#C95879] uppercase">
-                      {item.category}
-                    </p>
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-[11px] font-semibold tracking-wider text-[#C95879] uppercase">
+                        {item.category}
+                      </p>
+                      <span className="shrink-0 rounded-full bg-[#FDF0F3] px-3 py-0.5 text-sm font-bold text-[#231416] ring-1 ring-[#F2DBE1]">
+                        {item.price}
+                      </span>
+                    </div>
                     <h3 className="font-serif-display mt-1 text-2xl font-semibold text-[#231416]">
                       {item.name}
                     </h3>
@@ -109,7 +115,7 @@ export function MenuShowcase({ onSelectProduct }: MenuShowcaseProps) {
                     <div className="flex flex-wrap gap-2">
                       <button
                         type="button"
-                        onClick={() => onSelectProduct(item.name)}
+                        onClick={() => onSelectProduct(itemLabel)}
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#231416] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#C95879]"
                       >
                         Enquire for This

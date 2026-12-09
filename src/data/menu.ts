@@ -1,13 +1,13 @@
 export type MenuCategory =
   | "All"
-  | "Artisanal Chocolates"
-  | "Gourmet Desserts"
-  | "Celebration Cakes"
-  | "Gift Hampers";
+  | "Chocolate Bowls"
+  | "Kunafa & Bites"
+  | "Cakes & Hampers";
 
 export interface MenuItem {
   id: string;
   name: string;
+  price: string;
   category: Exclude<MenuCategory, "All">;
   description: string;
   badge?: string;
@@ -18,97 +18,106 @@ export interface MenuItem {
 
 export const MENU_CATEGORIES: MenuCategory[] = [
   "All",
-  "Artisanal Chocolates",
-  "Gourmet Desserts",
-  "Celebration Cakes",
-  "Gift Hampers",
+  "Chocolate Bowls",
+  "Kunafa & Bites",
+  "Cakes & Hampers",
 ];
 
 export const MENU_ITEMS: MenuItem[] = [
   {
-    id: "belgian-truffle-box",
-    name: "Signature Belgian Truffle Assortment",
-    category: "Artisanal Chocolates",
+    id: "classic-chocolate-bowl",
+    name: "Classic Chocolate Bowl",
+    price: "₹160",
+    category: "Chocolate Bowls",
     description:
-      "Velvety dark, milk, and strawberry-rose ganache truffles handcrafted in small batches and finished with cocoa dust & edible petals.",
+      "Rich, velvety layers of moist chocolate sponge and silky Belgian-style chocolate ganache—pure classic indulgence in every spoonful.",
     badge: "Bestseller",
-    highlights: ["54% & 70% Couverture", "Eggless", "Box of 12 / 24"],
-    image: "/images/hero-chocolates.jpg",
-    packInfo: "Custom boxes of 9, 12 & 24 pieces",
+    highlights: ["Freshly Layered", "Rich Ganache", "Eggless Available"],
+    image: "/images/chocolate-bowls.jpg",
+    packInfo: "Single serving bowl • Freshly prepared",
   },
   {
-    id: "hazelnut-praline-bonbons",
-    name: "Roasted Hazelnut & Almond Pralines",
-    category: "Artisanal Chocolates",
+    id: "kitkat-chocolate-bowl",
+    name: "KitKat Chocolate Bowl",
+    price: "₹200",
+    category: "Chocolate Bowls",
     description:
-      "Crisp caramelised nuts folded into silky milk chocolate and sealed inside hand-tempered shells with a delicate crunch.",
-    badge: "Chef's Pick",
-    highlights: ["Slow-Roasted Nuts", "No Preservatives", "Gift Ready"],
-    image: "/images/hero-chocolates.jpg",
-    packInfo: "Assorted boxes & festive jars",
+      "Creamy chocolate dessert bowl loaded with crunchy crushed KitKat wafers, smooth milk chocolate drizzle, and crisp wafer chunks.",
+    badge: "Fan Favourite",
+    highlights: ["Crunchy KitKat", "Milk Chocolate", "Made Fresh"],
+    image: "/images/chocolate-bowls.jpg",
+    packInfo: "Single serving bowl • Crispy wafer topping",
   },
   {
-    id: "fudge-brownie-slab",
-    name: "Triple Chocolate Fudge Brownies",
-    category: "Gourmet Desserts",
+    id: "oreo-chocolate-bowl",
+    name: "Oreo Chocolate Bowl",
+    price: "₹200",
+    category: "Chocolate Bowls",
     description:
-      "Crackly-top, deeply fudgy brownies layered with melted Belgian chocolate chunks, Nutella swirl, or roasted walnuts.",
-    badge: "Bestseller",
-    highlights: ["Eggless Available", "Warm Ganache Drizzle", "Box of 6 / 12"],
-    image: "/images/signature-desserts.jpg",
-    packInfo: "Assorted boxes & party platters",
+      "Decadent chocolate cream and fudge layered with crushed Oreo cookies, dark chocolate drizzle, and a cookies-and-cream finish.",
+    badge: "Most Loved",
+    highlights: ["Crushed Oreo", "Cookies & Cream", "Rich Chocolate"],
+    image: "/images/chocolate-bowls.jpg",
+    packInfo: "Single serving bowl • Oreo crumble topping",
   },
   {
-    id: "dessert-jars-tarts",
-    name: "Gourmet Dessert Jars & Ganache Tarts",
-    category: "Gourmet Desserts",
+    id: "kunafa-bar",
+    name: "Kunafa Chocolate Bar",
+    price: "₹60",
+    category: "Kunafa & Bites",
     description:
-      "Indulgent Biscoff tiramisu, Belgian chocolate mousse, and berry cheesecake jars alongside crisp chocolate ganache tartlets.",
-    highlights: ["Fresh Whipped Cream", "Individual Portions", "Party Trays"],
-    image: "/images/signature-desserts.jpg",
-    packInfo: "Minimum order of 6 jars / tarts",
+      "Crispy toasted kataifi pastry folded into creamy pistachio kunafa filling and encased in smooth, glossy handcrafted chocolate.",
+    badge: "Trending",
+    highlights: ["Crispy Kataifi", "Pistachio Filling", "Handcrafted"],
+    image: "/images/kunafa-treats.jpg",
+    packInfo: "1 Kunafa Bar • Fresh small-batch",
   },
   {
-    id: "blush-celebration-cake",
-    name: "Bespoke Ribbon & Chocolate Drip Cakes",
-    category: "Celebration Cakes",
+    id: "pani-puri-kunafa",
+    name: "Pani Puri Kunafa (6 Pieces)",
+    price: "₹120",
+    category: "Kunafa & Bites",
     description:
-      "Customised sponge & truffle celebration cakes finished in blush-pink buttercream, satin bows, chocolate curls, and personalised toppers.",
-    badge: "Made to Order",
-    highlights: ["100% Eggless Option", "Custom Flavours", "0.5 kg to 3+ kg"],
-    image: "/images/celebration-cakes.jpg",
-    packInfo: "Pre-order 48 hours in advance",
+      "A delightful fusion treat! Crisp chocolate-coated shells stuffed with crunchy pistachio kunafa cream and finished with rich chocolate drizzle.",
+    badge: "Signature Fusion",
+    highlights: ["6 Pieces Box", "Crunchy & Creamy", "Party Favourite"],
+    image: "/images/kunafa-treats.jpg",
+    packInfo: "Box of 6 pieces • Ideal for sharing",
   },
   {
-    id: "gourmet-cupcake-box",
-    name: "Signature Frosted Cupcake Boxes",
-    category: "Celebration Cakes",
+    id: "fruit-and-nuts-bites",
+    name: "Fruit & Nuts Bites (4 Pieces)",
+    price: "₹60",
+    category: "Kunafa & Bites",
     description:
-      "Moist chocolate & vanilla bean cupcakes topped with rose-pink Swiss meringue swirls, truffle hearts, and gold-dusted pearls.",
-    highlights: ["Box of 6 / 12", "Theme Customisable", "Freshly Baked"],
-    image: "/images/celebration-cakes.jpg",
-    packInfo: "Ideal for birthdays & baby showers",
+      "Hand-tempered chocolate bites generously studded with roasted crunchy nuts and sweet dried fruits for a wholesome bite-sized treat.",
+    badge: "Value Pack",
+    highlights: ["4 Pieces Pack", "Roasted Nuts", "Dried Fruits"],
+    image: "/images/fruit-nut-bites.jpg",
+    packInfo: "Pack of 4 pieces • Great for gifting",
   },
   {
     id: "mairas-pink-hamper",
-    name: "Maira's Signature Pink Ribbon Hamper",
-    category: "Gift Hampers",
+    name: "Maira's Pink Ribbon Gift Hamper",
+    price: "Custom Quote",
+    category: "Cakes & Hampers",
     description:
-      "Our signature keepsake box tied with a blush satin bow—filled with assorted truffles, fudge brownies, chocolate bars, and a personal note card.",
-    badge: "Most Gifted",
-    highlights: ["Custom Ribbon & Card", "Curated Assortment", "Pan-City Delivery"],
+      "Curated keepsake boxes tied with blush satin ribbons—customise with Kunafa Bars, Fruit & Nuts Bites, Chocolate Bowls, and a personal card.",
+    badge: "Custom Gifting",
+    highlights: ["Custom Assortment", "Ribbon Packaging", "Bulk & Events"],
     image: "/images/gift-hamper.jpg",
-    packInfo: "Classic, Luxe & Grand Hamper tiers",
+    packInfo: "Customisable for birthdays, weddings & festive gifting",
   },
   {
-    id: "wedding-corporate-favours",
-    name: "Wedding, Nikah & Corporate Favours",
-    category: "Gift Hampers",
+    id: "blush-celebration-cake",
+    name: "Bespoke Celebration Cakes",
+    price: "Custom Quote",
+    category: "Cakes & Hampers",
     description:
-      "Bespoke mini chocolate boxes and dessert favours with personalised monogram tags, crafted for weddings, Eid, Diwali & corporate gifting.",
-    badge: "Bulk Orders",
-    highlights: ["Custom Branding/Tags", "Bulk Pricing", "Freshly Packed"],
-    image: "/images/gift-hamper.jpg",
-    packInfo: "Customised from 25 to 500+ boxes",
+      "Handcrafted cakes and frosted cupcakes tailored to your celebration theme, flavour preference, and custom message.",
+    badge: "Made to Order",
+    highlights: ["100% Eggless Option", "Custom Flavours", "Pre-Order"],
+    image: "/images/celebration-cakes.jpg",
+    packInfo: "Pre-order 24–48 hours in advance",
   },
 ];

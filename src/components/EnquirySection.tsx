@@ -20,12 +20,12 @@ interface EnquirySectionProps {
 }
 
 const OCCASION_OPTIONS = [
-  "Artisanal Chocolate Box",
-  "Brownies & Gourmet Desserts",
+  "Chocolate Bowls (Classic / KitKat / Oreo)",
+  "Kunafa Bar / Pani Puri Kunafa",
+  "Fruit & Nuts Bites",
+  "Custom Gift Hamper",
   "Custom Celebration Cake",
-  "Gift Hamper",
-  "Wedding / Nikah / Event Favours",
-  "Corporate / Festive Bulk Order",
+  "Wedding / Bulk Event Order",
   "General Enquiry",
 ];
 

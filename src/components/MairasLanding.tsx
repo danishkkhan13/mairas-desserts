@@ -63,7 +63,7 @@ const CRAFT_PILLARS = [
 ];
 
 export function MairasLanding() {
-  const [selectedProduct, setSelectedProduct] = useState("Signature Belgian Truffle Assortment");
+  const [selectedProduct, setSelectedProduct] = useState("Classic Chocolate Bowl (₹160)");
 
   function handleSelectProduct(itemName: string) {
     setSelectedProduct(itemName);
@@ -239,7 +239,7 @@ export function MairasLanding() {
               <div className="mt-7 flex flex-wrap gap-3">
                 <button
                   type="button"
-                  onClick={() => handleSelectProduct("Maira's Signature Pink Ribbon Hamper")}
+                  onClick={() => handleSelectProduct("Maira's Pink Ribbon Gift Hamper (Custom Quote)")}
                   className="inline-flex items-center gap-2 rounded-full bg-[#231416] px-6 py-3 text-xs font-semibold text-white transition hover:bg-[#C95879] sm:text-sm"
                 >
                   Plan Your Custom Hamper
